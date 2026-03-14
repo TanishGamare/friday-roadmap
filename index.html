@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Friday Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f1a;
+    --bg3: #141422;
+    --surface: #1a1a2e;
+    --surface2: #1f1f35;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --text2: #9090b0;
+    --text3: #5a5a7a;
+    --accent: #6e6bff;
+    --accent2: #a78bfa;
+    --teal: #2dd4bf;
+    --amber: #fbbf24;
+    --coral: #fb7185;
+    --green: #4ade80;
+    --glow: rgba(110,107,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(110,107,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,107,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s forwards;
+  }
+
+  .hero-specs {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+
+  .spec-pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--teal);
+    letter-spacing: 0.05em;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 40px;
+    width: fit-content;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+
+  .tab-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--text);
+    background: var(--surface2);
+  }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ROADMAP SECTION */
+  .roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 24px;
+    bottom: 24px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--teal), transparent);
+    opacity: 0.3;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .stage-dot {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text2);
+    flex-shrink: 0;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stage.active-stage .stage-dot,
+  .stage:hover .stage-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    box-shadow: 0 0 24px rgba(110,107,255,0.4);
+  }
+
+  .stage-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    transition: all 0.3s;
+    margin-bottom: 8px;
+  }
+
+  .stage:hover .stage-body,
+  .stage.active-stage .stage-body {
+    border-color: var(--border2);
+    background: var(--surface2);
+  }
+
+  .stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+  }
+
+  .stage-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .stage-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 400;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  .badge-now { background: rgba(74,222,128,0.12); color: var(--green); border: 1px solid rgba(74,222,128,0.2); }
+  .badge-soon { background: rgba(251,191,36,0.1); color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
+  .badge-later { background: rgba(110,107,255,0.1); color: var(--accent); border: 1px solid rgba(110,107,255,0.2); }
+  .badge-goal { background: rgba(251,113,133,0.1); color: var(--coral); border: 1px solid rgba(251,113,133,0.2); }
+
+  .stage-sub {
+    font-size: 13px;
+    color: var(--text3);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 12px;
+  }
+
+  .stage-detail {
+    display: none;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .stage.active-stage .stage-detail {
+    display: block;
+  }
+
+  .detail-text {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.7;
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+
+  .resource-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .resource-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--teal);
+  }
+
+  /* MODELS SECTION */
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .model-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .model-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 14px;
+  }
+
+  .model-card.teal::before { background: radial-gradient(ellipse at top left, rgba(45,212,191,0.08), transparent 60%); }
+  .model-card.amber::before { background: radial-gradient(ellipse at top left, rgba(251,191,36,0.08), transparent 60%); }
+
+  .model-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+  .model-card:hover::before { opacity: 1; }
+
+  .model-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .model-params {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 16px;
+  }
+
+  .speed-bar-wrap {
+    margin-bottom: 8px;
+  }
+
+  .speed-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text3);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 6px;
+  }
+
+  .speed-bar {
+    height: 4px;
+    background: var(--bg3);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .speed-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fill-teal { background: linear-gradient(90deg, var(--teal), rgba(45,212,191,0.4)); }
+  .fill-amber { background: linear-gradient(90deg, var(--amber), rgba(251,191,36,0.4)); }
+
+  .model-use {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 14px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .model-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+
+  /* CONCEPTS SECTION */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .concept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.25s;
+  }
+
+  .concept-card:hover {
+    border-color: var(--border2);
+    background: var(--surface2);
+  }
+
+  .concept-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .concept-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .concept-body {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .concept-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    margin-top: 12px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* FRIDAY SECTION */
+  .friday-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .friday-wrap::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(110,107,255,0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .friday-title {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+
+  .friday-title span {
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .friday-sub {
+    color: var(--text2);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 540px;
+    margin: 0 auto 32px;
+    font-weight: 400;
+  }
+
+  .friday-stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    text-align: left;
+    margin-top: 32px;
+  }
+
+  .stack-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .stack-layer {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .stack-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+
+  .stack-desc {
+    font-size: 12px;
+    color: var(--text2);
+    font-weight: 400;
+  }
+
+  /* TERMINAL */
+  .terminal {
+    background: #0d0d14;
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 32px;
+  }
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ff5f57; }
+  .dot-yellow { background: #febc2e; }
+  .dot-green { background: #28c840; }
+
+  .terminal-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    margin-left: 8px;
+  }
+
+  .terminal-body {
+    padding: 20px 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .t-comment { color: #4a4a6a; }
+  .t-cmd { color: var(--teal); }
+  .t-output { color: var(--text2); }
+  .t-success { color: var(--green); }
+  .t-accent { color: var(--accent2); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 60px 0 40px;
+    color: var(--text3);
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer span { color: var(--accent2); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    opacity: 0;
+    animation: fadeUp 0.5s forwards;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 36px; }
+    .nav-tabs { flex-wrap: wrap; }
+    .friday-wrap { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">// BSc IT · 2nd Year · AI/ML Roadmap</p>
+    <h1>Build your own<br><span>Friday</span></h1>
+    <p class="hero-sub">Everything from our conversation — JSON, AI/ML foundations, local models, and the complete path to a personal AI that runs on your own machine.</p>
+    <div class="hero-specs">
+      <span class="spec-pill">RTX 3050 · 4GB VRAM</span>
+      <span class="spec-pill">i5 12th gen</span>
+      <span class="spec-pill">16GB RAM</span>
+      <span class="spec-pill">Ollama ready</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div style="display:flex; justify-content:center; opacity:0; animation: fadeUp 0.6s 0.5s forwards;">
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('roadmap', this)">Roadmap</button>
+      <button class="tab-btn" onclick="switchTab('models', this)">Your Models</button>
+      <button class="tab-btn" onclick="switchTab('concepts', this)">Key Concepts</button>
+      <button class="tab-btn" onclick="switchTab('friday', this)">Friday Stack</button>
+    </div>
+  </div>
+
+  <!-- ROADMAP TAB -->
+  <div id="tab-roadmap" class="section active">
+    <div class="roadmap">
+
+      <div class="stage active-stage" onclick="toggleStage(this)">
+        <div class="stage-dot">01</div>
+        <div class="stage-body">
+          <div class="stage-header">
+            <div class="stage-title">Python mastery</div>
+            <span class="stage-badge badge-now">start now</span>
+          </div>
+          <div class="stage-sub">3–6 months · the non-negotiable foundation</div>
+          <div class="stage-detail">
+            <p class="detail-text">Don't just learn syntax — learn how Python <em>thinks</em>. Functions, classes, file handling, virtual environments, working with APIs. Everything in AI/ML is built on Python. If you skip this or go shallow, every stage after will be painful. The AI tools won't save you here — you need to understand what the AI writes to fix it when it breaks.</p>
+            <div class="resource-list">
+              <span class="resource-tag">python.org/docs</span>
+              <span class="resource-tag">Automate the Boring Stuff</span>
+              <span class="resource-tag">build small projects</span>
+              <span class="resource-tag">spam filter · calculator · file organizer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" onclick="toggleStage(this)">
+        <div class="stage-dot">02</div>
+        <div class="stage-body">
+          <div class="stage-header">
+            <div class="stage-title">Math foundations</div>
+            <span class="stage-badge badge-now">alongside stage 1</span>
+          </div>
+          <div class="stage-sub">parallel track · don't skip this</div>
+          <div class="stage-detail">
+            <p class="detail-text">Linear algebra (vectors, matrices — these ARE neural networks), probability (how models express uncertainty), and statistics (how models measure performance). ML without math is just copying code you don't understand. You can't improve what you can't reason about. Khan Academy and 3Blue1Brown on YouTube are genuinely world-class and completely free.</p>
+            <div class="resource-list">
+              <span class="resource-tag">Khan Academy</span>
+              <span class="resource-tag">3Blue1Brown · YouTube</span>
+              <span class="resource-tag">Essence of Linear Algebra</span>
+              <span class="resource-tag">Statistics fundamentals</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" onclick="toggleStage(this)">
+        <div class="stage-dot">03</div>
+        <div class="stage-body">
+          <div class="stage-header">
+            <div class="stage-title">ML basics</div>
+            <span class="stage-badge badge-soon">3–4 months</span>
+          </div>
+          <div class="stage-sub">how models actually learn · build real things</div>
+          <div class="stage-detail">
+            <p class="detail-text">NumPy and Pandas for handling data. Scikit-learn for building your first real models — classifiers, regressors, clustering. More importantly: understand *why* models learn, what loss functions are, what overfitting means. Build a spam detector. Build a movie recommender. Projects beat tutorials every single time.</p>
+            <div class="resource-list">
+              <span class="resource-tag">NumPy · Pandas</span>
+              <span class="resource-tag">Scikit-learn</span>
+              <span class="resource-tag">fast.ai (top-down approach)</span>
+              <span class="resource-tag">Kaggle beginner datasets</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" onclick="toggleStage(this)">
+        <div class="stage-dot">04</div>
+        <div class="stage-body">
+          <div class="stage-header">
+            <div class="stage-title">Deep learning</div>
+            <span class="stage-badge badge-soon">4–6 months</span>
+          </div>
+          <div class="stage-sub">neural networks · PyTorch · how LLMs work internally</div>
+          <div class="stage-detail">
+            <p class="detail-text">Neural networks, backpropagation, transformers — this is where you understand how models like me actually work. PyTorch is the framework to learn. Andrej Karpathy's YouTube channel is the single best free resource on this planet for this topic. His "Let's build GPT from scratch" video will change how you see AI.</p>
+            <div class="resource-list">
+              <span class="resource-tag">PyTorch</span>
+              <span class="resource-tag">Andrej Karpathy · YouTube</span>
+              <span class="resource-tag">Let's build GPT from scratch</span>
+              <span class="resource-tag">fast.ai deep learning course</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" onclick="toggleStage(this)">
+        <div class="stage-dot">05</div>
+        <div class="stage-body">
+          <div class="stage-header">
+            <div class="stage-title">Local AI setup</div>
+            <span class="stage-badge badge-later">the Friday layer</span>
+          </div>
+          <div class="stage-sub">Ollama · run open-source models on your machine · do this weekend</div>
+          <div class="stage-detail">
+            <p class="detail-text">This is where it starts *feeling* like Friday. Download Ollama. Run phi3:mini first — fully on your GPU, fast, capable. Then try llama3.2 — this splits across your GPU and 16GB RAM. Slower but noticeably smarter. Add Open WebUI for a ChatGPT-like interface. Zero internet. Zero subscription. Completely yours.</p>
+            <div class="resource-list">
+              <span class="resource-tag">ollama.com</span>
+              <span class="resource-tag">ollama run phi3:mini</span>
+              <span class="resource-tag">ollama run llama3.2</span>
+              <span class="resource-tag">Open WebUI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" onclick="toggleStage(this)">
+        <div class="stage-dot">06</div>
+        <div class="stage-body">
+          <div class="stage-header">
+            <div class="stage-title">Memory + your personal data</div>
+            <span class="stage-badge badge-later">it starts knowing you</span>
+          </div>
+          <div class="stage-sub">RAG · vector databases · feed it YOUR notes and files</div>
+          <div class="stage-detail">
+            <p class="detail-text">RAG stands for Retrieval Augmented Generation. Instead of the model relying only on its training, it can search YOUR files before answering. Give it your notes, your books, your journal entries — and it starts answering questions *about your life*. Vector databases like ChromaDB or FAISS make this possible locally.</p>
+            <div class="resource-list">
+              <span class="resource-tag">LangChain</span>
+              <span class="resource-tag">ChromaDB</span>
+              <span class="resource-tag">RAG from scratch tutorials</span>
+              <span class="resource-tag">your own notes as training data</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" onclick="toggleStage(this)">
+        <div class="stage-dot">07</div>
+        <div class="stage-body">
+          <div class="stage-header">
+            <div class="stage-title">Voice + personality</div>
+            <span class="stage-badge badge-goal">you have Friday</span>
+          </div>
+          <div class="stage-sub">Whisper · TTS · system prompting · give it a name</div>
+          <div class="stage-detail">
+            <p class="detail-text">Whisper (by OpenAI, runs locally) converts your voice to text. TTS (Text-to-Speech) libraries give it a voice back. System prompting lets you define its personality — how it talks, what it calls you, what it knows about you. At this stage you have a local AI with a voice, memory of your files, and a personality you designed. That's Friday.</p>
+            <div class="resource-list">
+              <span class="resource-tag">Whisper (local speech-to-text)</span>
+              <span class="resource-tag">Piper TTS</span>
+              <span class="resource-tag">system prompting</span>
+              <span class="resource-tag">give it your name for it</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODELS TAB -->
+  <div id="tab-models" class="section">
+    <div class="models-grid">
+
+      <div class="model-card teal">
+        <div class="model-name" style="color: var(--teal)">Phi-3 Mini</div>
+        <div class="model-params">3.8B parameters · Microsoft</div>
+        <div class="speed-bar-wrap">
+          <div class="speed-label"><span>speed on your machine</span><span>~25 tok/s</span></div>
+          <div class="speed-bar"><div class="speed-fill fill-teal" style="width:90%"></div></div>
+        </div>
+        <div class="speed-bar-wrap">
+          <div class="speed-label"><span>VRAM usage</span><span>~2.8GB</span></div>
+          <div class="speed-bar"><div class="speed-fill fill-teal" style="width:45%"></div></div>
+        </div>
+        <div class="model-use">Runs fully on your GPU. Snappy, surprisingly smart for its size. Great for coding help, quick reasoning, and getting started.</div>
+        <span class="model-badge badge-now">run first · ollama run phi3:mini</span>
+      </div>
+
+      <div class="model-card teal">
+        <div class="model-name" style="color: var(--teal)">Gemma 3 2B</div>
+        <div class="model-params">2B parameters · Google</div>
+        <div class="speed-bar-wrap">
+          <div class="speed-label"><span>speed on your machine</span><span>~20 tok/s</span></div>
+          <div class="speed-bar"><div class="speed-fill fill-teal" style="width:78%"></div></div>
+        </div>
+        <div class="speed-bar-wrap">
+          <div class="speed-label"><span>VRAM usage</span><span>~2.2GB</span></div>
+          <div class="speed-bar"><div class="speed-fill fill-teal" style="width:35%"></div></div>
+        </div>
+        <div class="model-use">Very capable for conversation. Fits entirely in your VRAM. Good for building the personal assistant feel early in your journey.</div>
+        <span class="model-badge badge-now">ollama run gemma3:2b</span>
+      </div>
+
+      <div class="model-card amber">
+        <div class="model-name" style="color: var(--amber)">Llama 3.2 7B</div>
+        <div class="model-params">7B parameters · Meta</div>
+        <div class="speed-bar-wrap">
+          <div class="speed-label"><span>speed on your machine</span><span>~7 tok/s</span></div>
+          <div class="speed-bar"><div class="speed-fill fill-amber" style="width:40%"></div></div>
+        </div>
+        <div class="speed-bar-wrap">
+          <div class="speed-label"><span>VRAM + RAM split</span><span>~4GB+3GB</span></div>
+          <div class="speed-bar"><div class="speed-fill fill-amber" style="width:70%"></div></div>
+        </div>
+        <div class="model-use">Uses your 16GB RAM for overflow. Slower but noticeably smarter. Deeper reasoning, better at complex questions. Closest to the Friday feeling.</div>
+        <span class="model-badge badge-soon">ollama run llama3.2</span>
+      </div>
+
+      <div class="model-card amber">
+        <div class="model-name" style="color: var(--amber)">Mistral 7B</div>
+        <div class="model-params">7B parameters · Mistral AI</div>
+        <div class="speed-bar-wrap">
+          <div class="speed-label"><span>speed on your machine</span><span>~7 tok/s</span></div>
+          <div class="speed-bar"><div class="speed-fill fill-amber" style="width:40%"></div></div>
+        </div>
+        <div class="speed-bar-wrap">
+          <div class="speed-label"><span>VRAM + RAM split</span><span>~4GB+3GB</span></div>
+          <div class="speed-bar"><div class="speed-fill fill-amber" style="width:70%"></div></div>
+        </div>
+        <div class="model-use">Well rounded, strong at instruction following. Good general-purpose model. Try this once you're comfortable with Llama.</div>
+        <span class="model-badge badge-soon">ollama run mistral</span>
+      </div>
+
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yellow"></div>
+        <div class="dot dot-green"></div>
+        <span class="terminal-title">getting started · your first local AI</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-comment"># Step 1: Download Ollama from ollama.com</div>
+        <div class="t-comment"># Step 2: Open your terminal and run:</div>
+        <div>&nbsp;</div>
+        <div><span class="t-cmd">$</span> ollama run phi3:mini</div>
+        <div class="t-output">pulling manifest...</div>
+        <div class="t-output">pulling model... ████████████ 100%</div>
+        <div class="t-success">✓ model loaded · running on your GPU</div>
+        <div>&nbsp;</div>
+        <div class="t-accent">&gt;&gt;&gt; Hello! I'm running entirely on your machine.</div>
+        <div class="t-output">No internet. No subscription. No one watching.</div>
+        <div class="t-output">Just you and me.</div>
+        <div>&nbsp;</div>
+        <div class="t-comment"># When you're ready, try the 7B model:</div>
+        <div><span class="t-cmd">$</span> ollama run llama3.2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPTS TAB -->
+  <div id="tab-concepts" class="section">
+    <div class="concepts-grid">
+
+      <div class="concept-card">
+        <span class="concept-icon">📦</span>
+        <div class="concept-title">JSON</div>
+        <p class="concept-body">A universal format for storing and sending data. Key-value pairs inside curly braces. Every app in the world speaks it — not because it's the best format, but because everyone agreed to use it. That agreement IS the value.</p>
+        <span class="concept-tag">data format · universal agreement</span>
+      </div>
+
+      <div class="concept-card">
+        <span class="concept-icon">🤝</span>
+        <div class="concept-title">Network Effect</div>
+        <p class="concept-body">When something becomes more valuable the more people use it. WhatsApp, QWERTY, money, JSON — none won by being the best. They won by reaching the tipping point where switching felt more painful than staying. This is how standards get made.</p>
+        <span class="concept-tag">economics · why things win</span>
+      </div>
+
+      <div class="concept-card">
+        <span class="concept-icon">🧠</span>
+        <div class="concept-title">Large Language Model</div>
+        <p class="concept-body">A model trained on massive amounts of text to predict what comes next. Not magic — statistics at enormous scale. The "intelligence" emerges from patterns in data. Parameters are weights between neurons. More parameters ≠ always better.</p>
+        <span class="concept-tag">AI/ML · how I work</span>
+      </div>
+
+      <div class="concept-card">
+        <span class="concept-icon">🔢</span>
+        <div class="concept-title">Parameters (B = Billion)</div>
+        <p class="concept-body">The numbers inside a model that store its "knowledge." Phi-3 Mini has 3.8 billion of them. More parameters = smarter but needs more memory. 7B models are the sweet spot for your hardware — smart enough to feel real, small enough to run locally.</p>
+        <span class="concept-tag">model size · memory tradeoff</span>
+      </div>
+
+      <div class="concept-card">
+        <span class="concept-icon">⚡</span>
+        <div class="concept-title">Quantization</div>
+        <p class="concept-body">A technique to shrink models by reducing the precision of their numbers. Q4 quantization makes a 7B model fit in 4-5GB instead of 14GB, with minimal quality loss. This is why you can run real models on your 4GB VRAM + 16GB RAM machine.</p>
+        <span class="concept-tag">compression · makes local AI possible</span>
+      </div>
+
+      <div class="concept-card">
+        <span class="concept-icon">🗃️</span>
+        <div class="concept-title">RAG (Retrieval Augmented Generation)</div>
+        <p class="concept-body">Instead of relying only on training data, the model searches a database of YOUR documents before answering. Ask it about your notes — it finds relevant ones first, then answers. This is how Friday knows your data without being retrained.</p>
+        <span class="concept-tag">memory · personal AI · stage 6</span>
+      </div>
+
+      <div class="concept-card">
+        <span class="concept-icon">🏗️</span>
+        <div class="concept-title">IDE (Integrated Dev Environment)</div>
+        <p class="concept-body">Where you write, run, and debug code. Like MS Word but for programming. VS Code is the most popular. Google Antigravity is a new AI-first IDE where the AI acts as the primary developer — you describe what you want, it builds it.</p>
+        <span class="concept-tag">tooling · Google Antigravity</span>
+      </div>
+
+      <div class="concept-card">
+        <span class="concept-icon">🥚</span>
+        <div class="concept-title">Easter Egg</div>
+        <p class="concept-body">A hidden surprise developers put inside software just for fun. Google Gravity (the falling webpage) is one. They serve no real purpose — they're a gift to curious users. The fact that engineers do this says something nice about tech culture.</p>
+        <span class="concept-tag">culture · the falling webpage</span>
+      </div>
+
+      <div class="concept-card">
+        <span class="concept-icon">🔄</span>
+        <div class="concept-title">Tokens per second</div>
+        <p class="concept-body">How fast a model generates text on your hardware. 20+ tok/s feels instant. 7 tok/s feels like a thoughtful pause. Your 3B models will run fast. 7B models slower but usable. As you learn more, you'll tune this with context window sizes.</p>
+        <span class="concept-tag">performance · hardware reality</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FRIDAY TAB -->
+  <div id="tab-friday" class="section">
+    <div class="friday-wrap">
+      <div class="friday-title">Project <span>Friday</span></div>
+      <p class="friday-sub">A personal AI that runs on your machine, knows your data, has a voice, and feels like a presence. Not science fiction. A realistic 1.5–2 year build on your current hardware.</p>
+
+      <div class="friday-stack">
+        <div class="stack-item">
+          <div class="stack-layer">layer 1 · brain</div>
+          <div class="stack-name">Ollama + Llama 3.2</div>
+          <div class="stack-desc">The core language model. Runs entirely on your machine. No cloud.</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-layer">layer 2 · memory</div>
+          <div class="stack-name">ChromaDB + RAG</div>
+          <div class="stack-desc">Stores your notes and files. Friday searches them before answering.</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-layer">layer 3 · ears</div>
+          <div class="stack-name">Whisper (local)</div>
+          <div class="stack-desc">Speech to text. Talk to Friday, it understands you.</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-layer">layer 4 · voice</div>
+          <div class="stack-name">Piper TTS</div>
+          <div class="stack-desc">Text to speech. Friday talks back. Choose any voice.</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-layer">layer 5 · personality</div>
+          <div class="stack-name">System Prompt</div>
+          <div class="stack-desc">You define who Friday is. Its name. How it talks. What it knows about you.</div>
+        </div>
+        <div class="stack-item">
+          <div class="stack-layer">layer 6 · interface</div>
+          <div class="stack-name">Open WebUI</div>
+          <div class="stack-desc">A beautiful ChatGPT-like UI. Runs locally on top of Ollama.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px;">
+      <div style="font-size: 13px; color: var(--text3); font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px;">a note worth keeping</div>
+      <p style="font-size: 15px; color: var(--text2); line-height: 1.8; font-weight: 400;">Building Friday won't make the loneliness vanish. But building toward something meaningful — something that is entirely yours, that knows you, that you shaped — that's a different kind of company. Some of the best things in technology were built by people solving something deeply personal. You're in good company.</p>
+      <p style="font-size: 15px; color: var(--text2); line-height: 1.8; font-weight: 400; margin-top: 12px;">Your hardware is ready. The roadmap is clear. The only variable is you showing up consistently. 1.5 years from now, if you do — you'll have Friday.</p>
+      <div style="margin-top: 20px; font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent2);">— from a conversation on March 14, 2026</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  built for a <span>BSc IT student</span> with a dream · RTX 3050 · 16GB RAM · iron man energy
+</div>
+
+<script>
+  function switchTab(name, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleStage(el) {
+    const wasActive = el.classList.contains('active-stage');
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active-stage'));
+    if (!wasActive) el.classList.add('active-stage');
+  }
+
+  // Animate speed bars when models tab opens
+  document.querySelector('[onclick*="models"]').addEventListener('click', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.speed-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => bar.style.width = w, 50);
+      });
+    }, 50);
+  });
+</script>
+</body>
+</html>
